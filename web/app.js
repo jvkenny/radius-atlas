@@ -6,6 +6,14 @@ const PRESETS = [25, 100, 250, 500, 1000, 2000];
 
 const $ = (id) => document.getElementById(id);
 const state = { lon: 31.2, lat: 30.0, radius: 250, pinned: false, ready: false };
+// A view can be linked: ?lat=28.6&lon=77.2&r=500&zoom=3.4 opens with the circle pinned there.
+const Q = new URLSearchParams(location.search);
+if (Q.has('lat') && Q.has('lon') && isFinite(+Q.get('lat')) && isFinite(+Q.get('lon'))) {
+  state.lat = Math.max(-89.9, Math.min(89.9, +Q.get('lat')));
+  state.lon = ((+Q.get('lon') + 540) % 360) - 180;
+  state.pinned = true;
+}
+if (+Q.get('r') > 0) state.radius = +Q.get('r');
 let pop, zone, gdp, urban, gni, gini, koppen, langZone, ethZone, langZones, ethZones, countries, cities, meta, W, H, CELL;
 
 // ---------- data ----------
@@ -302,7 +310,7 @@ const dataReady = load();
 const map = new maplibregl.Map({
   container: 'map',
   center: [state.lon, state.lat],
-  zoom: 3.2,
+  zoom: +Q.get('zoom') > 0 ? +Q.get('zoom') : 3.2,
   minZoom: 1,
   maxZoom: 11,
   attributionControl: { compact: true },
@@ -313,7 +321,7 @@ map.on('load', () => {
   map.addLayer({ id: 'circle-fill', type: 'fill', source: 'circle', paint: { 'fill-color': '#1F1D18', 'fill-opacity': 0.07 } }, 'haust-below-roads');
   map.addLayer({ id: 'circle-halo', type: 'line', source: 'circle', paint: { 'line-color': '#F6F8FA', 'line-width': 4.5, 'line-opacity': 0.85 } }, 'haust-below-labels');
   mapReady = true;
-  map.addLayer({ id: 'circle-line', type: 'line', source: 'circle', paint: { 'line-color': '#1F1D18', 'line-width': 2, 'line-dasharray': [2, 1.5] } }, 'haust-below-labels');
+  map.addLayer({ id: 'circle-line', type: 'line', source: 'circle', paint: { 'line-color': '#1F1D18', 'line-width': 2, 'line-dasharray': state.pinned ? [1, 0] : [2, 1.5] } }, 'haust-below-labels');
 });
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
 map.dragRotate.disable();
@@ -506,6 +514,7 @@ $('chips').innerHTML = PRESETS.map((r) => `<button type="button" data-r="${r}">$
 $('chips').addEventListener('click', (e) => { if (e.target.dataset.r) setRadius(+e.target.dataset.r); });
 slider.addEventListener('input', () => setRadius(toRadius(+slider.value), true));
 if (matchMedia('(pointer: coarse)').matches) $('hint').textContent = 'Tap the map to move the circle.';
+else if (state.pinned) $('hint').textContent = 'Circle pinned. Click the map to release it.';
 
 setRadius(state.radius);
 dataReady.then(update).catch((err) => {
