@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radius · JVK News Atlas</title>
+<meta name="description" content="Move a circle over the Earth and see who lives inside it: population, language, religion, income and more.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<div id="map" aria-label="World map. Move the pointer to move the circle; click to pin it."></div>
+
+<aside id="panel" aria-live="polite">
+  <header>
+    <p class="eyebrow">Radius <span>by JVK News Atlas</span></p>
+    <h1 id="where">Loading the world…</h1>
+    <p id="coords" class="muted"></p>
+  </header>
+
+  <section class="radius">
+    <label for="radius">Radius <output id="radius-out">250 km</output></label>
+    <input id="radius" type="range" min="0" max="1000" value="500" step="1">
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="overlay">
+    <label for="overlay">Map layer</label>
+    <select id="overlay"></select>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="headline">
+    <div class="big" id="pop">–</div>
+    <p class="muted" id="pop-sub">people inside the circle</p>
+  </section>
+
+  <div id="body" hidden>
+    <section>
+      <h2>Countries <span class="tag" id="n-countries"></span></h2>
+      <div class="bars" id="bars-countries"></div>
+    </section>
+    <section>
+      <h2>Language <span class="tag" id="tag-lang">national figures</span></h2>
+      <div class="bars" id="bars-lang"></div>
+    </section>
+    <section>
+      <h2>Religion <span class="tag" id="tag-rel">national figures</span></h2>
+      <div class="bars" id="bars-rel"></div>
+    </section>
+    <section>
+      <h2>Ethnic group <span class="tag" id="tag-eth">national figures</span></h2>
+      <div class="bars" id="bars-eth"></div>
+    </section>
+    <section id="sec-settle" hidden>
+      <h2>Where they live <span class="tag">local, 1 km classification</span></h2>
+      <div class="bars" id="bars-settle"></div>
+    </section>
+    <section id="sec-climate" hidden>
+      <h2>Climate <span class="tag">local, 1991–2020</span></h2>
+      <div class="bars" id="bars-climate"></div>
+    </section>
+    <section>
+      <h2>Living standards <span class="tag">national unless marked local</span></h2>
+      <dl class="stats" id="stats"></dl>
+    </section>
+    <section>
+      <h2>Largest cities</h2>
+      <ol class="cities" id="cities"></ol>
+    </section>
+  </div>
+
+  <footer>
+    <p id="hint" class="muted">Move the pointer to explore. Click to pin the circle; click again to release.</p>
+    <details>
+      <summary>Sources</summary>
+      <ul id="sources"></ul>
+      <p class="muted">Population is counted on a 5-arc-minute grid (about 9 km). Figures marked local vary inside countries. The rest are national values applied to each country's share of the people in the circle.</p>
+    </details>
+  </footer>
+</aside>
+
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script src="app.js?v=5" type="module"></script>
+</body>
+</html>
