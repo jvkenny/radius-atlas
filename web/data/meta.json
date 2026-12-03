@@ -1,0 +1,15 @@
+{
+ "width": 4320,
+ "height": 2160,
+ "cell_deg": 0.08333333333333333,
+ "world_pop": 8191988517,
+ "sources": {
+  "population": "GHSL GHS-POP R2023A, epoch 2025, 30 arc-second, summed to 5 arc-minute",
+  "boundaries": "Natural Earth 10m admin 0",
+  "income": "Kummu, Kosonen & Masoumzadeh Sayyar, gridded GDP per capita (PPP) v4, 2024 values, admin-2 level, CC BY 4.0",
+  "hdi": "UNDP Human Development Report 2025 (2023 values)",
+  "culture": "CIA World Factbook, archive of 2026-09-11",
+  "cities": "Natural Earth 10m populated places",
+  "urban": "GHSL GHS-SMOD R2023A, epoch 2025, degree of urbanisation, 1 km"
+ }
+}

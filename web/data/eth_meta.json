@@ -1,0 +1,6 @@
+{
+ "source": "Ethnic Power Relations (EPR) Dataset Family 2021, EPR Core and GeoEPR, ETH Zurich (Vogt et al. 2015, Journal of Conflict Resolution 59(7): 1327-42; Wucherpfennig et al. 2011, Conflict Management and Peace Science 28(5): 423-37), CC BY-NC-SA 4.0; national group sizes distributed over settlement polygons by iterative proportional fitting on GHS-POP",
+ "zones": 1237,
+ "countries": 143,
+ "share_of_world_pop_covered": 0.9549
+}
